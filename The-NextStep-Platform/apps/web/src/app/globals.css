@@ -1,0 +1,513 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --dark-mode: class;
+}
+
+:root {
+  --background: #fdfbf7;
+  --foreground: #2d3436;
+  --body-text: #35584a;
+  --muted-foreground: #4c6b5f;
+  --surface: #ffffff;
+  --surface-strong: #f5f7f5;
+  --surface-muted: #f1f3f1;
+  --border: #e2e8f0;
+  --border-strong: #ccd5d2;
+  --primary: #557c55;
+  --primary-hover: #4a6d4a;
+  --primary-soft: #e9edc9;
+  --accent: #4e6e81;
+  --accent-soft: #dce9f0;
+  --secondary: #ccd5ae;
+  --success: #2d9359;
+  --warning: #be7f2b;
+  --danger: #c95252;
+  --ring: rgba(85, 124, 85, 0.25);
+  --grid-line-1: rgba(23, 45, 36, 0.12);
+  --grid-line-2: rgba(23, 45, 36, 0.08);
+}
+
+.dark {
+  --background: #0f1512;
+  --foreground: #eef3ee;
+  --body-text: #d4ddd6;
+  --muted-foreground: #acb8b0;
+  --surface: #171d1a;
+  --surface-strong: #1d241f;
+  --surface-muted: #202823;
+  --border: #2a332d;
+  --border-strong: #38443d;
+  --primary: #86ad8e;
+  --primary-hover: #a0c2a6;
+  --primary-soft: rgba(134, 173, 142, 0.18);
+  --accent: #84c1bf;
+  --accent-soft: rgba(132, 193, 191, 0.16);
+  --secondary: #5a6b5f;
+  --success: #5bb27e;
+  --warning: #d6a15c;
+  --danger: #df7b7b;
+  --ring: rgba(134, 173, 142, 0.24);
+  --grid-line-1: rgba(255, 255, 255, 0.22);
+  --grid-line-2: rgba(255, 255, 255, 0.14);
+}
+
+html {
+  color-scheme: light;
+}
+
+.dark html,
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(79, 124, 90, 0.12), transparent 30%),
+    radial-gradient(circle at top right, rgba(107, 166, 165, 0.1), transparent 26%),
+    linear-gradient(
+      180deg,
+      var(--background) 0%,
+      color-mix(in srgb, var(--background) 88%, white 12%) 100%
+    );
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), 'Avenir Next', 'Nunito Sans', 'Segoe UI', sans-serif;
+  transition:
+    background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+}
+
+p,
+label,
+li {
+  color: var(--body-text);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line-1) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-2) 1px, transparent 1px);
+  background-size: 72px 72px;
+  opacity: 0.16;
+  -webkit-mask-image: radial-gradient(circle at center, black 50%, transparent 100%);
+  mask-image: radial-gradient(circle at center, black 50%, transparent 100%);
+}
+
+::selection {
+  background: rgba(79, 124, 90, 0.24);
+  color: var(--foreground);
+}
+
+input,
+textarea,
+select {
+  background-color: var(--surface) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 15, 0.04);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:not([class*='text-']) {
+  color: var(--foreground);
+}
+
+/* Keep raw buttons readable when background is set but text color class is missing. */
+button[class*='bg-indigo-']:not([class*='text-']),
+button[class*='bg-blue-']:not([class*='text-']),
+button[class*='bg-emerald-']:not([class*='text-']),
+button[class*='bg-green-']:not([class*='text-']),
+button[class*='bg-red-']:not([class*='text-']),
+button[class*='bg-rose-']:not([class*='text-']),
+button[class*='theme-bg-primary']:not([class*='text-']) {
+  color: #fff;
+}
+
+button[class*='bg-gray-100']:not([class*='text-']),
+button[class*='bg-slate-100']:not([class*='text-']),
+button[class*='bg-gray-200']:not([class*='text-']),
+button[class*='bg-slate-200']:not([class*='text-']) {
+  color: #1f2937;
+}
+
+a:not([class]) {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:not([class]):hover {
+  color: var(--primary-hover);
+}
+
+/* Keep common solid CTA links readable when a text class is missing. */
+a[class*='bg-indigo-']:not([class*='text-']),
+a[class*='bg-blue-']:not([class*='text-']),
+a[class*='bg-emerald-']:not([class*='text-']),
+a[class*='theme-bg-primary']:not([class*='text-']) {
+  color: #fff;
+}
+
+.dark a:not([class]) {
+  color: var(--primary);
+}
+
+.dark a:not([class]):hover {
+  color: var(--primary-hover);
+}
+
+.app-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 50px rgba(15, 23, 15, 0.06);
+}
+
+.app-surface-strong {
+  background: var(--surface-strong);
+  border: 1px solid var(--border-strong);
+}
+
+.app-soft-shadow {
+  box-shadow: 0 18px 45px rgba(15, 23, 15, 0.08);
+}
+
+.app-focus-ring:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.theme-fg {
+  color: var(--foreground);
+}
+
+.theme-muted-fg {
+  color: var(--muted-foreground);
+}
+
+.theme-border {
+  border-color: var(--border);
+}
+
+.theme-bg-surface {
+  background-color: var(--surface);
+}
+
+.theme-bg-surface-muted {
+  background-color: var(--surface-muted);
+}
+
+.theme-bg-surface-strong {
+  background-color: var(--surface-strong);
+}
+
+.theme-bg-primary {
+  background-color: var(--primary);
+}
+
+.theme-bg-primary-soft {
+  background-color: var(--primary-soft);
+}
+
+.theme-text-primary {
+  color: var(--primary);
+}
+
+.theme-text-primary-hover:hover {
+  color: var(--primary-hover);
+}
+
+.theme-bg-surface-muted-hover:hover {
+  background-color: var(--surface-muted);
+}
+
+.theme-bg-primary-soft-hover:hover {
+  background-color: var(--primary-soft);
+}
+
+/* Animated Blur Wave Backgrounds */
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+@keyframes float-delayed {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(-40px, 30px) scale(0.9);
+  }
+
+  66% {
+    transform: translate(20px, -20px) scale(1.1);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.blur-wave {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: float 20s ease-in-out infinite;
+}
+
+.blur-wave-delayed {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: float-delayed 25s ease-in-out infinite;
+}
+
+/* Additional animations for doodles */
+@keyframes spin-slow {
+  from {
+    transform: rotate(45deg);
+  }
+
+  to {
+    transform: rotate(405deg);
+  }
+}
+
+@keyframes bounce-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes float-animation {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(180deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float-animation 6s ease-in-out infinite;
+}
+
+/* Fade in animation for step transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Wave animation for SVG waves - Up and Down Motion */
+@keyframes wave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-8px);
+  }
+
+  50% {
+    transform: translateY(0);
+  }
+
+  75% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes wave-reverse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(8px);
+  }
+
+  50% {
+    transform: translateY(0);
+  }
+
+  75% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-wave {
+  animation: wave 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wave-reverse {
+  animation: wave-reverse 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Flowing multi-layer wave dividers */
+@keyframes wave-flow {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.wave-flow-1 {
+  animation: wave-flow 8s linear infinite;
+  will-change: transform;
+}
+
+.wave-flow-2 {
+  animation: wave-flow 13s linear infinite reverse;
+  will-change: transform;
+}
+
+.wave-flow-3 {
+  animation: wave-flow 20s linear infinite;
+  will-change: transform;
+}
+
+/* Wave layer layout helpers */
+.wave-layer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: 200%;
+}
+
+.wave-svg {
+  flex: 0 0 50%;
+  height: 100%;
+}
+
+/* Smooth transition for theme-switching on all common elements */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.25s;
+}
+
+/* Override for elements that need faster/no transition */
+.no-transition,
+.no-transition * {
+  transition: none !important;
+}
+
+/* Duration utility missing from Tailwind config */
+.duration-400 {
+  transition-duration: 400ms;
+}
+
+/* Sidebar dark mode styling */
+.dark aside {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Global button behavior and color theme */
+button,
+input[type='button'],
+input[type='submit'],
+input[type='reset'],
+a[role='button'],
+.btn {
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+button:disabled,
+input[type='button']:disabled,
+input[type='submit']:disabled,
+input[type='reset']:disabled,
+.btn:disabled,
+.btn-primary:disabled {
+  cursor: not-allowed;
+}

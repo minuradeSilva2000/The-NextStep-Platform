@@ -1,0 +1,3883 @@
+{
+  "info": {
+    "_postman_id": "nextstep-api-collection-v2",
+    "name": "NextStep Platform API",
+    "description": "Comprehensive Postman collection for the current NextStep backend routes.\n\nGenerated from the API route surface in `apps/api/src`.\n\nSetup:\n1. Import this collection.\n2. Set `base_url` to `http://localhost:5000/api`.\n3. Run login requests to populate `access_token`.\n4. Use create requests to auto-save common IDs into collection variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": {
+      "major": 2,
+      "minor": 0,
+      "patch": 0
+    }
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refresh_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "job_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "application_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "quiz_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "quiz_attempt_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "quiz_question_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "exam_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "exam_attempt_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "cv_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "appointment_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "consultant_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "freelance_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "bid_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "milestone_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "campaign_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "contribution_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "notice_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "complaint_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "complaint_tracking_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "notification_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "payment_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Verify API availability."
+          },
+          "response": []
+        },
+        {
+          "name": "OpenAPI JSON",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/docs.json",
+              "host": ["{{base_url}}"],
+              "path": ["docs.json"]
+            },
+            "description": "Fetch the generated OpenAPI document."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Student",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newstudent@example.com\",\n  \"password\": \"SecurePass@123\",\n  \"role\": \"student\",\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Johnson\",\n  \"phone\": \"+94771234567\",\n  \"university\": \"University of Moratuwa\",\n  \"faculty\": \"Engineering\",\n  \"degree\": \"BSc IT\",\n  \"graduationYear\": 2026,\n  \"gpa\": 3.7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register Company",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"hr@techfirm.com\",\n  \"password\": \"SecurePass@123\",\n  \"role\": \"company\",\n  \"companyName\": \"TechFirm Ltd\",\n  \"industry\": \"Software\",\n  \"companySize\": \"11-50\",\n  \"websiteUrl\": \"https://techfirm.example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register Consultant",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"consultant@example.com\",\n  \"password\": \"SecurePass@123\",\n  \"role\": \"consultant\",\n  \"firstName\": \"Nimal\",\n  \"lastName\": \"Perera\",\n  \"specializations\": [\n    \"Career Coaching\",\n    \"CV Review\"\n  ],\n  \"qualifications\": [\n    \"MBA\"\n  ],\n  \"yearsExperience\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register Admin",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin2@example.com\",\n  \"password\": \"SecurePass@123\",\n  \"role\": \"admin\",\n  \"firstName\": \"Platform\",\n  \"lastName\": \"Admin\",\n  \"department\": \"Operations\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data?.accessToken) pm.collectionVariables.set(\"access_token\", json.data.accessToken);",
+                  "  if (json.data?.refreshToken) pm.collectionVariables.set(\"refresh_token\", json.data.refreshToken);",
+                  "  if (json.data?.user?.id) pm.collectionVariables.set(\"user_id\", json.data.user.id);",
+                  "  console.log(\"Auth variables updated\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@nextstep.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data?.accessToken) pm.collectionVariables.set(\"access_token\", json.data.accessToken);",
+                  "  if (json.data?.refreshToken) pm.collectionVariables.set(\"refresh_token\", json.data.refreshToken);",
+                  "  if (json.data?.user?.id) pm.collectionVariables.set(\"user_id\", json.data.user.id);",
+                  "  console.log(\"Auth variables updated\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@nextstep.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Company",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data?.accessToken) pm.collectionVariables.set(\"access_token\", json.data.accessToken);",
+                  "  if (json.data?.refreshToken) pm.collectionVariables.set(\"refresh_token\", json.data.refreshToken);",
+                  "  if (json.data?.user?.id) pm.collectionVariables.set(\"user_id\", json.data.user.id);",
+                  "  console.log(\"Auth variables updated\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"company@nextstep.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Consultant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data?.accessToken) pm.collectionVariables.set(\"access_token\", json.data.accessToken);",
+                  "  if (json.data?.refreshToken) pm.collectionVariables.set(\"refresh_token\", json.data.refreshToken);",
+                  "  if (json.data?.user?.id) pm.collectionVariables.set(\"user_id\", json.data.user.id);",
+                  "  console.log(\"Auth variables updated\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"consultant@nextstep.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Email",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/verify-email",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "verify-email"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newstudent@example.com\",\n  \"otp\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/forgot-password",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "forgot-password"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@nextstep.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/reset-password",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "reset-password"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@nextstep.com\",\n  \"otp\": \"123456\",\n  \"newPassword\": \"NewSecure@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data?.accessToken) pm.collectionVariables.set(\"access_token\", json.data.accessToken);",
+                  "  if (json.data?.refreshToken) pm.collectionVariables.set(\"refresh_token\", json.data.refreshToken);",
+                  "  if (json.data?.user?.id) pm.collectionVariables.set(\"user_id\", json.data.user.id);",
+                  "  console.log(\"Auth variables updated\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/refresh",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "refresh"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/change-password",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "change-password"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oldPassword\": \"password123\",\n  \"newPassword\": \"NewSecure@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users & Profiles",
+      "item": [
+        {
+          "name": "Get Student Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/student/profile",
+              "host": ["{{base_url}}"],
+              "path": ["student", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Student Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/profile",
+              "host": ["{{base_url}}"],
+              "path": ["student", "profile"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\",\n  \"phone\": \"+94771234567\",\n  \"bio\": \"Passionate software engineering student\",\n  \"university\": \"University of Moratuwa\",\n  \"degree\": \"BSc Computer Science\",\n  \"graduation_year\": 2026,\n  \"skills\": [\n    \"TypeScript\",\n    \"React\",\n    \"Node.js\"\n  ],\n  \"github_url\": \"https://github.com/johndoe\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Company Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/company/profile",
+              "host": ["{{base_url}}"],
+              "path": ["company", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Company Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/company/profile",
+              "host": ["{{base_url}}"],
+              "path": ["company", "profile"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_name\": \"TechCorp Solutions\",\n  \"website_url\": \"https://techcorp.example.com\",\n  \"industry\": \"Technology\",\n  \"company_size\": \"51-200\",\n  \"description\": \"Hiring software talent across Sri Lanka.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Consultant Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/consultant/profile",
+              "host": ["{{base_url}}"],
+              "path": ["consultant", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Consultant Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/consultant/profile",
+              "host": ["{{base_url}}"],
+              "path": ["consultant", "profile"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Smith\",\n  \"bio\": \"Senior consultant with 10+ years experience.\",\n  \"specializations\": [\n    \"Career Guidance\",\n    \"Interview Preparation\"\n  ],\n  \"qualifications\": [\n    \"MBA\"\n  ],\n  \"years_experience\": 10,\n  \"hourly_rate\": 7500,\n  \"is_available\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Admin Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/profile",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Admin Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/profile",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "profile"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Admin\",\n  \"last_name\": \"User\",\n  \"department\": \"Platform Operations\",\n  \"phone\": \"+94112223344\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Admin Profile Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/profile/details",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "profile", "details"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Admin Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/stats",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "stats"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Admin List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/list",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "list"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete My Profile",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profile",
+              "host": ["{{base_url}}"],
+              "path": ["profile"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmText\": \"DELETE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Avatar",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/upload/avatar",
+              "host": ["{{base_url}}"],
+              "path": ["upload", "avatar"]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Export Users CSV",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/users/export",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users", "export"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/users?role=student&status=active&search=john&page=1&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "student"
+                },
+                {
+                  "key": "status",
+                  "value": "active"
+                },
+                {
+                  "key": "search",
+                  "value": "john"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/users/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users", "{{user_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Activate User",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/users/{{user_id}}/activate",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users", "{{user_id}}", "activate"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Lock User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/users/{{user_id}}/lock",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users", "{{user_id}}", "lock"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Policy review required\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Archive User",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/users/{{user_id}}/archive",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "users", "{{user_id}}", "archive"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Pending Companies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/companies/pending?page=1&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "companies", "pending"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Company",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/companies/{{user_id}}/verify",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "companies", "{{user_id}}", "verify"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject Company",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/companies/{{user_id}}/reject",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "companies", "{{user_id}}", "reject"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Registration documents are incomplete.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "name": "List Jobs",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/jobs?search=engineer&job_type=full-time&page=1&limit=12",
+              "host": ["{{base_url}}"],
+              "path": ["jobs"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "engineer"
+                },
+                {
+                  "key": "job_type",
+                  "value": "full-time"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "12"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Job Detail",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/jobs/{{job_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "{{job_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Job Poster",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/jobs/upload/poster",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "upload", "poster"]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "poster",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Job",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('job_id', value);",
+                  "    console.log('Saved job_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/jobs",
+              "host": ["{{base_url}}"],
+              "path": ["jobs"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Frontend Engineer\",\n  \"description\": \"Build modern UI for the NextStep platform.\",\n  \"requirements\": \"React, TypeScript, REST APIs\",\n  \"responsibilities\": \"Own dashboard experiences\",\n  \"job_type\": \"full-time\",\n  \"location\": \"Colombo\",\n  \"salary_min\": 150000,\n  \"salary_max\": 250000,\n  \"currency\": \"LKR\",\n  \"experience_level\": \"mid\",\n  \"skills_required\": [\n    \"React\",\n    \"TypeScript\"\n  ],\n  \"application_deadline\": \"2026-06-30\",\n  \"positions_available\": 2,\n  \"has_quiz\": true,\n  \"has_mock_exam\": true,\n  \"category_ids\": [],\n  \"status\": \"pending_approval\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Job",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/jobs/{{job_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "{{job_id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Senior Frontend Engineer\",\n  \"salary_max\": 300000,\n  \"positions_available\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Close Job",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/jobs/{{job_id}}/close",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "{{job_id}}", "close"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Company Jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/jobs/company/list?status=active&page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "company", "list"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "active"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Pending Jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/jobs/admin/pending?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "admin", "pending"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Jobs (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/jobs/admin/all?search=frontend&status=active&page=1&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "admin", "all"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "frontend"
+                },
+                {
+                  "key": "status",
+                  "value": "active"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve Job",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/jobs/admin/{{job_id}}/approve",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "admin", "{{job_id}}", "approve"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject Job",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/jobs/admin/{{job_id}}/reject",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "admin", "{{job_id}}", "reject"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rejection_reason\": \"Please add clearer requirements.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Applications",
+      "item": [
+        {
+          "name": "Apply To Job",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('application_id', value);",
+                  "    console.log('Saved application_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/jobs/{{job_id}}/apply",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "{{job_id}}", "apply"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"job_id\": \"{{job_id}}\",\n  \"cv_id\": \"{{cv_id}}\",\n  \"cover_letter\": \"I am excited to apply for this position and believe my frontend experience is a strong fit.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Applications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/applications?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["applications"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Application Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/applications/{{application_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["applications", "{{application_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Job Applicants",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/jobs/{{job_id}}/applications?page=1&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "{{job_id}}", "applications"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Application Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/applications/{{application_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["applications", "{{application_id}}", "status"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"shortlisted\",\n  \"notes\": \"Strong profile and good assessment results.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Quiz",
+      "item": [
+        {
+          "name": "Get Job Quiz",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/jobs/{{job_id}}/quiz",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "{{job_id}}", "quiz"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Job Quiz",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('quiz_id', value);",
+                  "    console.log('Saved quiz_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/jobs/{{job_id}}/quiz",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "{{job_id}}", "quiz"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Frontend Screening Quiz\",\n  \"description\": \"Short quiz for frontend candidates.\",\n  \"time_limit_minutes\": 20,\n  \"passing_score\": 70,\n  \"max_attempts\": 2,\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Quiz Question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('quiz_question_id', value);",
+                  "    console.log('Saved quiz_question_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/{{quiz_id}}/questions",
+              "host": ["{{base_url}}"],
+              "path": ["quiz", "{{quiz_id}}", "questions"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_text\": \"Which hook is used for local state in React?\",\n  \"question_type\": \"mcq\",\n  \"options\": [\n    {\n      \"text\": \"useState\",\n      \"is_correct\": true\n    },\n    {\n      \"text\": \"useRouter\",\n      \"is_correct\": false\n    }\n  ],\n  \"points\": 1,\n  \"order_index\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Quiz Question",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/{{quiz_id}}/questions/{{quiz_question_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["quiz", "{{quiz_id}}", "questions", "{{quiz_question_id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_text\": \"Updated question text\",\n  \"points\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Quiz Question",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/quiz/{{quiz_id}}/questions/{{quiz_question_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["quiz", "{{quiz_id}}", "questions", "{{quiz_question_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Quiz For Student",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/quiz/{{quiz_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["quiz", "{{quiz_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Start Quiz Attempt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('quiz_attempt_id', value);",
+                  "    console.log('Saved quiz_attempt_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/{{quiz_id}}/attempt",
+              "host": ["{{base_url}}"],
+              "path": ["quiz", "{{quiz_id}}", "attempt"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"application_id\": \"{{application_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Quiz Attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/attempt/{{quiz_attempt_id}}/submit",
+              "host": ["{{base_url}}"],
+              "path": ["quiz", "attempt", "{{quiz_attempt_id}}", "submit"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    {\n      \"question_id\": \"00000000-0000-0000-0000-000000000001\",\n      \"answer\": 0\n    },\n    {\n      \"question_id\": \"00000000-0000-0000-0000-000000000002\",\n      \"answer\": \"True\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Quiz Attempts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/quiz/{{quiz_id}}/attempts",
+              "host": ["{{base_url}}"],
+              "path": ["quiz", "{{quiz_id}}", "attempts"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exams",
+      "item": [
+        {
+          "name": "Get Job Exam",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/jobs/{{job_id}}/exam",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "{{job_id}}", "exam"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Job Exam",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('exam_id', value);",
+                  "    console.log('Saved exam_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/jobs/{{job_id}}/exam",
+              "host": ["{{base_url}}"],
+              "path": ["jobs", "{{job_id}}", "exam"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Frontend Mock Exam\",\n  \"description\": \"Timed exam for shortlisted frontend candidates.\",\n  \"instructions\": \"Answer all questions before submitting.\",\n  \"duration_minutes\": 45,\n  \"total_marks\": 100,\n  \"passing_marks\": 60,\n  \"anti_cheat_enabled\": true,\n  \"full_screen_required\": false,\n  \"tab_switch_limit\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Exam Questions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/exam/{{exam_id}}/questions",
+              "host": ["{{base_url}}"],
+              "path": ["exam", "{{exam_id}}", "questions"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questions\": [\n    {\n      \"question_text\": \"What is semantic HTML?\",\n      \"question_type\": \"short_answer\",\n      \"marks\": 10,\n      \"order_index\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Schedule Exam",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/exam/{{exam_id}}/schedule",
+              "host": ["{{base_url}}"],
+              "path": ["exam", "{{exam_id}}", "schedule"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"starts_at\": \"2026-05-20T09:00:00.000Z\",\n  \"ends_at\": \"2026-05-20T10:00:00.000Z\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Exam Results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/exam/{{exam_id}}/results",
+              "host": ["{{base_url}}"],
+              "path": ["exam", "{{exam_id}}", "results"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Shortlist Exam Candidates",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/exam/{{exam_id}}/shortlist",
+              "host": ["{{base_url}}"],
+              "path": ["exam", "{{exam_id}}", "shortlist"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"criteria\": \"top_n\",\n  \"value\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Exam For Student",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/exam/{{exam_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["exam", "{{exam_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Start Exam Attempt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('exam_attempt_id', value);",
+                  "    console.log('Saved exam_attempt_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/exam/{{exam_id}}/attempt",
+              "host": ["{{base_url}}"],
+              "path": ["exam", "{{exam_id}}", "attempt"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"application_id\": \"{{application_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Exam Attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/exam/attempt/{{exam_attempt_id}}/submit",
+              "host": ["{{base_url}}"],
+              "path": ["exam", "attempt", "{{exam_attempt_id}}", "submit"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    {\n      \"question_id\": \"00000000-0000-0000-0000-000000000010\",\n      \"answer\": \"Semantic HTML improves accessibility.\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Log Exam Violation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/exam/attempt/{{exam_attempt_id}}/violations",
+              "host": ["{{base_url}}"],
+              "path": ["exam", "attempt", "{{exam_attempt_id}}", "violations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"tab_switch\",\n  \"details\": {\n    \"timestamp\": \"2026-05-20T09:10:00.000Z\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "CV",
+      "item": [
+        {
+          "name": "List My CVs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cv",
+              "host": ["{{base_url}}"],
+              "path": ["cv"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create CV",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('cv_id', value);",
+                  "    console.log('Saved cv_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cv",
+              "host": ["{{base_url}}"],
+              "path": ["cv"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Software Engineer CV\",\n  \"summary\": \"Frontend-focused software engineering student.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get CV By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cv/{{cv_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["cv", "{{cv_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update CV",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cv/{{cv_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["cv", "{{cv_id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Software Engineer CV\",\n  \"summary\": \"Updated profile summary\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete CV",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cv/{{cv_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["cv", "{{cv_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Primary CV",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cv/{{cv_id}}/primary",
+              "host": ["{{base_url}}"],
+              "path": ["cv", "{{cv_id}}", "primary"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Export CV",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cv/{{cv_id}}/export",
+              "host": ["{{base_url}}"],
+              "path": ["cv", "{{cv_id}}", "export"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get CV Section Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cv/{{cv_id}}/sections/education",
+              "host": ["{{base_url}}"],
+              "path": ["cv", "{{cv_id}}", "sections", "education"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create CV Section Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cv/{{cv_id}}/sections/education",
+              "host": ["{{base_url}}"],
+              "path": ["cv", "{{cv_id}}", "sections", "education"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"institution\": \"University of Moratuwa\",\n  \"degree\": \"BSc IT\",\n  \"start_date\": \"2022-01-01\",\n  \"end_date\": \"2026-01-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update CV Section Item",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cv/{{cv_id}}/sections/education/00000000-0000-0000-0000-000000000111",
+              "host": ["{{base_url}}"],
+              "path": [
+                "cv",
+                "{{cv_id}}",
+                "sections",
+                "education",
+                "00000000-0000-0000-0000-000000000111"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"institution\": \"Updated University\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete CV Section Item",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cv/{{cv_id}}/sections/education/00000000-0000-0000-0000-000000000111",
+              "host": ["{{base_url}}"],
+              "path": [
+                "cv",
+                "{{cv_id}}",
+                "sections",
+                "education",
+                "00000000-0000-0000-0000-000000000111"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "List Consultants",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/consultants?search=career&specialization=CV Review&available=true",
+              "host": ["{{base_url}}"],
+              "path": ["consultants"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "career"
+                },
+                {
+                  "key": "specialization",
+                  "value": "CV Review"
+                },
+                {
+                  "key": "available",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Consultant Detail",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/consultants/{{consultant_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["consultants", "{{consultant_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Consultant Availability",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/consultants/{{consultant_id}}/availability?start_date=2026-05-01&end_date=2026-05-07",
+              "host": ["{{base_url}}"],
+              "path": ["consultants", "{{consultant_id}}", "availability"],
+              "query": [
+                {
+                  "key": "start_date",
+                  "value": "2026-05-01"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2026-05-07"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Availability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/consultant/availability",
+              "host": ["{{base_url}}"],
+              "path": ["consultant", "availability"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update My Availability",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/consultant/availability",
+              "host": ["{{base_url}}"],
+              "path": ["consultant", "availability"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slots\": [\n    {\n      \"day_of_week\": 1,\n      \"start_time\": \"09:00\",\n      \"end_time\": \"12:00\",\n      \"slot_duration\": 60,\n      \"is_active\": true\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Blocked Date",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/consultant/blocked-dates",
+              "host": ["{{base_url}}"],
+              "path": ["consultant", "blocked-dates"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"blocked_date\": \"2026-05-15\",\n  \"reason\": \"Unavailable due to travel\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Book Appointment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('appointment_id', value);",
+                  "    console.log('Saved appointment_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/appointments",
+              "host": ["{{base_url}}"],
+              "path": ["appointments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consultant_id\": \"{{consultant_id}}\",\n  \"scheduled_date\": \"2026-05-10\",\n  \"start_time\": \"10:00\",\n  \"end_time\": \"11:00\",\n  \"type\": \"career_guidance\",\n  \"notes\": \"Need help with interview preparation.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Appointments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/appointments",
+              "host": ["{{base_url}}"],
+              "path": ["appointments"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Confirm Appointment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/appointments/{{appointment_id}}/confirm",
+              "host": ["{{base_url}}"],
+              "path": ["appointments", "{{appointment_id}}", "confirm"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"meeting_link\": \"https://meet.google.com/example-room\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Appointment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/appointments/{{appointment_id}}/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["appointments", "{{appointment_id}}", "cancel"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Scheduling conflict\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Appointment Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/appointments/{{appointment_id}}/feedback",
+              "host": ["{{base_url}}"],
+              "path": ["appointments", "{{appointment_id}}", "feedback"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Very helpful session.\",\n  \"is_anonymous\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Freelance",
+      "item": [
+        {
+          "name": "List Freelance Projects",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/freelance?search=dashboard&skill=React&minBudget=10000&maxBudget=50000",
+              "host": ["{{base_url}}"],
+              "path": ["freelance"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "dashboard"
+                },
+                {
+                  "key": "skill",
+                  "value": "React"
+                },
+                {
+                  "key": "minBudget",
+                  "value": "10000"
+                },
+                {
+                  "key": "maxBudget",
+                  "value": "50000"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Freelance Project",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/freelance/{{freelance_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["freelance", "{{freelance_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List My Freelance Projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/freelance/company/mine",
+              "host": ["{{base_url}}"],
+              "path": ["freelance", "company", "mine"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Freelance Project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('freelance_id', value);",
+                  "    console.log('Saved freelance_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/freelance",
+              "host": ["{{base_url}}"],
+              "path": ["freelance"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Build Admin Dashboard\",\n  \"description\": \"Need a responsive admin dashboard with charts and user management.\",\n  \"skillsRequired\": [\n    \"React\",\n    \"TypeScript\",\n    \"Tailwind CSS\"\n  ],\n  \"budgetMin\": 40000,\n  \"budgetMax\": 80000,\n  \"currency\": \"LKR\",\n  \"deadline\": \"2026-06-15\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Freelance Project",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/freelance/{{freelance_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["freelance", "{{freelance_id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Build Advanced Admin Dashboard\",\n  \"budgetMax\": 100000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Bid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('bid_id', value);",
+                  "    console.log('Saved bid_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/freelance/{{freelance_id}}/bid",
+              "host": ["{{base_url}}"],
+              "path": ["freelance", "{{freelance_id}}", "bid"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bidAmount\": 55000,\n  \"proposal\": \"I can deliver this dashboard with strong React and charting experience.\",\n  \"timelineDays\": 14\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Bids",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/freelance/{{freelance_id}}/bids",
+              "host": ["{{base_url}}"],
+              "path": ["freelance", "{{freelance_id}}", "bids"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Accept Bid",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/freelance/{{freelance_id}}/bids/{{bid_id}}/accept",
+              "host": ["{{base_url}}"],
+              "path": ["freelance", "{{freelance_id}}", "bids", "{{bid_id}}", "accept"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject Bid",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/freelance/{{freelance_id}}/bids/{{bid_id}}/reject",
+              "host": ["{{base_url}}"],
+              "path": ["freelance", "{{freelance_id}}", "bids", "{{bid_id}}", "reject"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Agreement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/freelance/{{freelance_id}}/agreement",
+              "host": ["{{base_url}}"],
+              "path": ["freelance", "{{freelance_id}}", "agreement"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"terms\": \"Work to be delivered in two milestones with review after each.\",\n  \"agreedAmount\": 60000,\n  \"currency\": \"LKR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Agreement",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/freelance/{{freelance_id}}/agreement",
+              "host": ["{{base_url}}"],
+              "path": ["freelance", "{{freelance_id}}", "agreement"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sign Agreement",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/freelance/{{freelance_id}}/agreement/sign",
+              "host": ["{{base_url}}"],
+              "path": ["freelance", "{{freelance_id}}", "agreement", "sign"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Milestones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/freelance/{{freelance_id}}/milestones",
+              "host": ["{{base_url}}"],
+              "path": ["freelance", "{{freelance_id}}", "milestones"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Milestone",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('milestone_id', value);",
+                  "    console.log('Saved milestone_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/freelance/{{freelance_id}}/milestones",
+              "host": ["{{base_url}}"],
+              "path": ["freelance", "{{freelance_id}}", "milestones"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Initial UI Delivery\",\n  \"description\": \"First pass of the dashboard UI.\",\n  \"amount\": 30000,\n  \"dueDate\": \"2026-05-20\",\n  \"orderIndex\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Milestone",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/milestones/{{milestone_id}}/submit",
+              "host": ["{{base_url}}"],
+              "path": ["milestones", "{{milestone_id}}", "submit"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"submissionNotes\": \"Delivered the initial UI and chart views.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve Milestone",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/milestones/{{milestone_id}}/approve",
+              "host": ["{{base_url}}"],
+              "path": ["milestones", "{{milestone_id}}", "approve"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Campaigns",
+      "item": [
+        {
+          "name": "List Public Campaigns",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/campaigns?page=1&limit=9&search=career&status=active",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "9"
+                },
+                {
+                  "key": "search",
+                  "value": "career"
+                },
+                {
+                  "key": "status",
+                  "value": "active"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List My Contributions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/campaigns/my-contributions",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns", "my-contributions"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Campaign Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/campaigns/{{campaign_id}}/report?format=json",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns", "{{campaign_id}}", "report"],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Campaign",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/campaigns/{{campaign_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns", "{{campaign_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Campaign",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('campaign_id', value);",
+                  "    console.log('Saved campaign_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/campaigns",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Annual Career Fair 2026\",\n  \"description\": \"Funding drive for our annual career fair and student engagement activities.\",\n  \"target_amount\": 500000,\n  \"deadline\": \"2026-06-30\",\n  \"status\": \"draft\",\n  \"bank_details\": {\n    \"bank\": \"Commercial Bank\",\n    \"account_name\": \"NextStep Platform\",\n    \"account_no\": \"1234567890\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Campaign",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/campaigns/{{campaign_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns", "{{campaign_id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Career Fair 2026 Campaign\",\n  \"status\": \"active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Publish Campaign",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/campaigns/{{campaign_id}}/publish",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns", "{{campaign_id}}", "publish"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Campaign Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/campaigns/{{campaign_id}}/items",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns", "{{campaign_id}}", "items"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Venue Hire\",\n  \"description\": \"Main hall booking\",\n  \"unit_price\": 200000,\n  \"quantity\": 1,\n  \"order_index\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contribute To Campaign",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('contribution_id', value);",
+                  "    console.log('Saved contribution_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/campaigns/{{campaign_id}}/contribute",
+              "host": ["{{base_url}}"],
+              "path": ["campaigns", "{{campaign_id}}", "contribute"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selected_items\": [\n    {\n      \"item_id\": \"00000000-0000-0000-0000-000000000201\",\n      \"quantity\": 1\n    }\n  ],\n  \"notes\": \"Happy to support this initiative.\",\n  \"transaction_ref\": \"TXN-2026-ABC123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Contribution",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contributions/{{contribution_id}}/verify",
+              "host": ["{{base_url}}"],
+              "path": ["contributions", "{{contribution_id}}", "verify"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Admin Campaigns",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/campaigns",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "campaigns"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Campaign Contributions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/campaigns/{{campaign_id}}/contributions",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "campaigns", "{{campaign_id}}", "contributions"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Admin Campaign",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/campaigns/{{campaign_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "campaigns", "{{campaign_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notices",
+      "item": [
+        {
+          "name": "Get Notice Feed",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notices",
+              "host": ["{{base_url}}"],
+              "path": ["notices"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Notice As Read",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notices/{{notice_id}}/read",
+              "host": ["{{base_url}}"],
+              "path": ["notices", "{{notice_id}}", "read"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Notice",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('notice_id', value);",
+                  "    console.log('Saved notice_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notices",
+              "host": ["{{base_url}}"],
+              "path": ["notices"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Platform Maintenance\",\n  \"content\": \"The platform will be unavailable for scheduled maintenance.\",\n  \"target_roles\": [\n    \"student\",\n    \"company\"\n  ],\n  \"priority\": \"high\",\n  \"expires_at\": \"2026-05-20T00:00:00.000Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Notice",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notices/{{notice_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["notices", "{{notice_id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Maintenance Notice\",\n  \"priority\": \"medium\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Notice",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notices/{{notice_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["notices", "{{notice_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Publish Notice",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notices/{{notice_id}}/publish",
+              "host": ["{{base_url}}"],
+              "path": ["notices", "{{notice_id}}", "publish"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scheduled_at\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Notice Analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/notices/analytics",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "notices", "analytics"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Notice By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/notices/{{notice_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "notices", "{{notice_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Admin Notices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/notices",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "notices"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Complaints",
+      "item": [
+        {
+          "name": "Get All Complaints (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/complaints/admin/list?status=open&priority=high",
+              "host": ["{{base_url}}"],
+              "path": ["complaints", "admin", "list"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "open"
+                },
+                {
+                  "key": "priority",
+                  "value": "high"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Complaint",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  const value = json.data.id;",
+                  "  if (value) {",
+                  "    pm.collectionVariables.set('complaint_id', value);",
+                  "    console.log('Saved complaint_id:', value);",
+                  "  }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data?.trackingId) pm.collectionVariables.set(\"complaint_tracking_id\", json.data.trackingId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/complaints",
+              "host": ["{{base_url}}"],
+              "path": ["complaints"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Job application status not updating\",\n  \"description\": \"My application has been pending for two weeks without any change.\",\n  \"category\": \"technical\",\n  \"priority\": \"medium\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Complaints",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/complaints",
+              "host": ["{{base_url}}"],
+              "path": ["complaints"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Complaint Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/complaints/{{complaint_id}}/messages",
+              "host": ["{{base_url}}"],
+              "path": ["complaints", "{{complaint_id}}", "messages"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Adding more detail to help the support team investigate.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Complaint Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/complaints/{{complaint_id}}/messages",
+              "host": ["{{base_url}}"],
+              "path": ["complaints", "{{complaint_id}}", "messages"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Complaint Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/complaints/{{complaint_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["complaints", "{{complaint_id}}", "status"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"in_progress\",\n  \"notes\": \"We are investigating this issue.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Assign Complaint",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/complaints/{{complaint_id}}/assign",
+              "host": ["{{base_url}}"],
+              "path": ["complaints", "{{complaint_id}}", "assign"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assigneeId\": \"{{user_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Resolve Complaint",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/complaints/{{complaint_id}}/resolve",
+              "host": ["{{base_url}}"],
+              "path": ["complaints", "{{complaint_id}}", "resolve"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resolution\": \"Issue investigated and resolved successfully.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Complaint By Tracking ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/complaints/{{complaint_tracking_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["complaints", "{{complaint_tracking_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications?page=1&limit=20&status=unread",
+              "host": ["{{base_url}}"],
+              "path": ["notifications"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "status",
+                  "value": "unread"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark All Notifications As Read",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/read-all",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "read-all"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Notification As Read",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/{{notification_id}}/read",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "{{notification_id}}", "read"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Notification Stream",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/stream?token={{access_token}}",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "stream"],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Initiate Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/initiate",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "initiate"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"{{payment_id}}\",\n  \"gateway\": \"stripe\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Payment Webhook",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payments/webhook",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "webhook"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gatewayTxnId\": \"txn_123456\",\n  \"status\": \"completed\",\n  \"gatewayResponse\": {\n    \"provider\": \"stripe\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Payments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments",
+              "host": ["{{base_url}}"],
+              "path": ["payments"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Admin Analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/analytics",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "analytics"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Company Analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/company/analytics",
+              "host": ["{{base_url}}"],
+              "path": ["company", "analytics"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Student Analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/student/analytics",
+              "host": ["{{base_url}}"],
+              "path": ["student", "analytics"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultant Analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/consultant/analytics",
+              "host": ["{{base_url}}"],
+              "path": ["consultant", "analytics"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
